@@ -1,19 +1,22 @@
 Name,URL,Category,Top10,Icon,Shortcut,Description
 Obsidian,obsidian://open,Knowledge,TRUE,🟣,O,Open local Obsidian vault
-GitHub,https://github.com,Dev,TRUE,💻,G,Repositories and code
+GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,💻,,Repositories and code
 Gemini,https://gemini.google.com,AI,TRUE,✨,A,Gemini AI assistant
 Gemini Notebook,https://notebooklm.google.com,AI,TRUE,📓,N,Research notebooks and sources
 Outlook,https://outlook.office.com,Comms,TRUE,📧,E,Email and calendar
 Google Messages,https://messages.google.com/web,Comms,TRUE,💬,M,SMS and RCS web messaging
-Google Voice,https://voice.google.com,Comms,TRUE,📞,V,Calls and voicemails
+Google Voice,https://voice.google.com,Comms,FALSE,📞,V,Calls and voicemails
 myFIRE,https://myfire.seu.edu,Academic,TRUE,🔥,F,Southeastern University portal
 JICS,https://jics.seu.edu,Academic,TRUE,🎓,J,SEU campus portal
 Zotero,https://www.zotero.org/mylibrary,Knowledge,TRUE,📚,Z,Citations and research library
 Calibre,https://calibre-ebook.com,Knowledge,FALSE,📖,C,E-book library manager
-GTD,https://dominicstross.github.io/gtd,Productivity,FALSE,,,
+GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,?,G,GTD Task Manager
 Habit Tracker,https://dominicstross.github.io/habit_tracker,Productivity,FALSE,,,
 IK,https://dominicstross.github.io/kins2203-ik,Course,FALSE,,,
 KP1,https://dominicstross.github.io/kins4013-kp1,Course,FALSE,,,
 DFWT,https://dominicstross.github.io/kins4503-dfwt,Course,FALSE,,,
-PX,https://dominicstross.github.io/kins4403-px,Course,FALSE,,,
-CDYA,https://dominicstross.github.io/cdya,,FALSE,,,
+PX,https://dominicstross.github.io/kins4403-px,Course,FALSE,??,,
+CDYA,https://dominicstross.github.io/cdya,,FALSE,??,,
+,,,,,,
+,,,,,,
+,,,,??,,
