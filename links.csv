@@ -7,7 +7,7 @@ Outlook,ms-outlook://,Comms,TRUE,📧,E,Email and calendar
 Google Messages,C:\Users\ddstross\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Chrome Apps\Messages.lnk,Comms,TRUE,💬,M,SMS and RCS web messaging
 Google Voice,https://voice.google.com,Comms,FALSE,📞,V,Calls and voicemails
 myFIRE,https://myfire.seu.edu,Academic,TRUE,🔥,F,Southeastern University portal
-JICS,"C:\Program Files\Google\Chrome\Application\chrome_proxy.exe  --profile-directory=""Profile 11"" --app-id=ghdkhegopaiodeacakeglkojbhpmfmcl",Academic,TRUE,🎓,J,SEU campus portal
+JICS,C:\Users\ddstross\OneDrive - Southeastern University\Desktop\JICS.lnk,Academic,TRUE,🎓,J,SEU campus portal
 Zotero,https://www.zotero.org/mylibrary,Knowledge,TRUE,📚,Z,Citations and research library
 Calibre,https://calibre-ebook.com,Knowledge,FALSE,📖,C,E-book library manager
 GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,?,G,GTD Task Manager
