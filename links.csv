@@ -1,7 +1,7 @@
 Name,URL,Category,Top10,Icon,Shortcut,Description
 Obsidian,obsidian://open,Knowledge,TRUE,🟣,O,Open local Obsidian vault
-Gemini,https://gemini.google.com/u/1/app/74c8f93aa637b53a?pageId=none&pli=1,AI,TRUE,✨,A,Gemini AI assistant
-Gemini Notebook,https://notebook.google.com/?authuser=1,AI,TRUE,📓,N,Research notebooks and sources
+Gemini,mygemini://open,AI,TRUE,✨,A,Gemini AI assistant
+Gemini Notebook,mynotebook://open,AI,TRUE,📓,N,Research notebooks and sources
 Outlook,ms-outlook://,Comms,TRUE,📧,E,Email and calendar
 Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,💬,M,SMS and RCS web messaging
 myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,🔥,F,Southeastern University portal
@@ -17,11 +17,14 @@ KP1,https://dominicstross.github.io/kins4013-kp1,Course,FALSE,,,
 DFWT,https://dominicstross.github.io/kins4503-dfwt,Course,FALSE,,,
 PX,https://dominicstross.github.io/kins4403-px,Course,FALSE,??,,
 CDYA,https://dominicstross.github.io/cdya,,FALSE,??,,
-Calendly,https://calendly.com/app/login,Comms,FALSE,,,
+Calendly,mypwa://open,Comms,FALSE,,,
 Google Drive,https://drive.google.com/drive/u/0/home?lfhs=2,,FALSE,,,
 Google Contacts,https://contacts.google.com/?lfhs=2,,FALSE,,,
-Verbum,,,FALSE,,,
+Verbum,myverbum://open,,FALSE,,,
 Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,,FALSE,??,,
 Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,,FALSE,,,
 KIS,https://sites.google.com/seu.edu/kinesiology/home,,FALSE,?,,
-VS Code,,,,,,
+VS Code,myvscode://,,FALSE,,,
+J1 Web,https://launcher.myapps.microsoft.com/api/signin/10a63d3f-fe6d-475b-8be8-7cade1922c74?tenantId=1b6e8279-9289-44a9-9d1e-8806ef197697,,FALSE,,,
+MyApps,https://myapps.microsoft.com/,,FALSE,,,
+Slide Studio,myslidestudio://open,,,,,
