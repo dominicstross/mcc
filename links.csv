@@ -1,1 +1,12 @@
 Name,URL,Category,Top10,Icon,Shortcut,Description
+Obsidian,obsidian://open,Knowledge,TRUE,🟣,O,Open local Obsidian vault
+GitHub,https://github.com,Dev,TRUE,💻,G,Repositories and code
+Gemini,https://gemini.google.com,AI,TRUE,✨,A,Gemini AI assistant
+Gemini Notebook,https://notebooklm.google.com,AI,TRUE,📓,N,Research notebooks and sources
+Outlook,https://outlook.office.com,Comms,TRUE,📧,E,Email and calendar
+Google Messages,https://messages.google.com/web,Comms,TRUE,💬,M,SMS and RCS web messaging
+Google Voice,https://voice.google.com,Comms,TRUE,📞,V,Calls and voicemails
+myFIRE,https://myfire.seu.edu,Academic,TRUE,🔥,F,Southeastern University portal
+JICS,https://jics.seu.edu,Academic,TRUE,🎓,J,SEU campus portal
+Zotero,https://www.zotero.org/mylibrary,Knowledge,TRUE,📚,Z,Citations and research library
+Calibre,https://calibre-ebook.com,Knowledge,FALSE,📖,C,E-book library manager
