@@ -1,28 +1,27 @@
 Name,URL,Category,Top10,Icon,Shortcut,Description
 Obsidian,obsidian://open,Knowledge,TRUE,🟣,O,Open local Obsidian vault
-GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,💻,,Repositories and code
-Gemini,"C:\Program Files\Google\Chrome\Application\chrome_proxy.exe  --profile-directory=""Profile 1"" --app-id=gdfaincndogidkdcdkhapmbffkckdkhn",AI,TRUE,✨,A,Gemini AI assistant
-Gemini Notebook,"C:\Program Files\Google\Chrome\Application\chrome_proxy.exe  --profile-directory=""Profile 1"" --app-id=kjfmejlnnfibknebffpdmphoiomckhdb",AI,TRUE,📓,N,Research notebooks and sources
+Gemini,https://gemini.google.com/u/1/app/74c8f93aa637b53a?pageId=none&pli=1,AI,TRUE,✨,A,Gemini AI assistant
+Gemini Notebook,https://notebook.google.com/?authuser=1,AI,TRUE,📓,N,Research notebooks and sources
 Outlook,ms-outlook://,Comms,TRUE,📧,E,Email and calendar
-Google Messages,C:\Users\ddstross\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Chrome Apps\Messages.lnk,Comms,TRUE,💬,M,SMS and RCS web messaging
-Google Voice,"C:\Program Files\Google\Chrome\Application\chrome_proxy.exe  --profile-directory=""Profile 11"" --app-id=nnjlgmkenicdieemeigkiipfcodbkgak",Comms,FALSE,📞,V,Calls and voicemails
-myFIRE,https://myfire.seu.edu,Academic,TRUE,🔥,F,Southeastern University portal
+Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,💬,M,SMS and RCS web messaging
+myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,🔥,F,Southeastern University portal
 JICS,https://jics.seu.edu/ICS/Academics/Student_Home.jnz?portlet=AddDrop_Courses&screen=Advanced+Course+Search&screenType=next,Academic,TRUE,🎓,J,SEU campus portal
-Zotero1,C:\Users\ddstross\AppData\Local\Zotero\zotero.exe,Knowledge,TRUE,📚,,Citations and research library
-Calibre,https://calibre-ebook.com,Knowledge,FALSE,📖,C,E-book library manager
 GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,??,G,GTD Task Manager
+Zotero,myzotero://open,Knowledge,TRUE,📚,Z,Citations and research library
+GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,💻,,Repositories and code
+Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,📞,V,Calls and voicemails
+Calibre,https://calibre-ebook.com,Knowledge,FALSE,📖,C,E-book library manager
 Habit Tracker,https://dominicstross.github.io/habit_tracker,Productivity,FALSE,,,
 IK,https://dominicstross.github.io/kins2203-ik,Course,FALSE,,,
 KP1,https://dominicstross.github.io/kins4013-kp1,Course,FALSE,,,
 DFWT,https://dominicstross.github.io/kins4503-dfwt,Course,FALSE,,,
 PX,https://dominicstross.github.io/kins4403-px,Course,FALSE,??,,
 CDYA,https://dominicstross.github.io/cdya,,FALSE,??,,
-Calendly,"C:\Program Files\Google\Chrome\Application\chrome_proxy.exe  --profile-directory=""Profile 11"" --app-id=dldnlchgbanbfigejogjlhljgpogngji",,FALSE,,,
-Google Drive,,,FALSE,,,
-Google Contacts,"C:\Program Files\Google\Chrome\Application\chrome_proxy.exe  --profile-directory=""Profile 11"" --app-id=pmcngklofgngifnoceehmchjlildnhkj",,FALSE,,,
+Calendly,https://calendly.com/app/login,Comms,FALSE,,,
+Google Drive,https://drive.google.com/drive/u/0/home?lfhs=2,,FALSE,,,
+Google Contacts,https://contacts.google.com/?lfhs=2,,FALSE,,,
 Verbum,,,FALSE,,,
-Gmail - SEU,,,FALSE,??,,
-Google Calendar - SEU,,,FALSE,,,
-KIS,,,FALSE,?,,
-VS Code,C:\Program Files\Microsoft VS Code\Code.exe,,,,,
-Zotero,myzotero://open,Knowledge,FALSE,??,Z,Launch Zotero desktop app
+Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,,FALSE,??,,
+Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,,FALSE,,,
+KIS,https://sites.google.com/seu.edu/kinesiology/home,,FALSE,?,,
+VS Code,,,,,,
