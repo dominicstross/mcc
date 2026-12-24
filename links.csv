@@ -1,15 +1,11 @@
 Name,URL,Category,Top10,Icon,Shortcut,Description
 Obsidian,obsidian://open,Knowledge,TRUE,🟣,O,Open local Obsidian vault
-Gemini,mygemini://open,AI,TRUE,✨,A,Gemini AI assistant
-Gemini Notebook,mynotebook://open,AI,TRUE,📓,N,Research notebooks and sources
 Outlook,ms-outlook://,Comms,TRUE,📧,E,Email and calendar
-Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,emoji: 💬,M,SMS and RCS web messaging
 myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,🔥,F,Southeastern University portal
 JICS,https://jics.seu.edu/ICS/Academics/Student_Home.jnz?portlet=AddDrop_Courses&screen=Advanced+Course+Search&screenType=next,Academic,TRUE,🎓,J,SEU campus portal
 GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,,G,GTD Task Manager
 Zotero,myzotero://open,Knowledge,TRUE,📚,Z,Citations and research library
 GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,💻,,Repositories and code
-Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,emoji: 📞,V,Calls and voicemails
 Calibre,mycalibre://open,Knowledge,FALSE,📖,C,E-book library manager
 Habit Tracker,https://dominicstross.github.io/habit_tracker,Productivity,FALSE,,,
 IK,https://dominicstross.github.io/kins2203-ik,Course,FALSE,,,
@@ -18,13 +14,18 @@ DFWT,https://dominicstross.github.io/kins4503-dfwt,Course,FALSE,,,
 PX,https://dominicstross.github.io/kins4403-px,Course,FALSE,,,
 CDYA,https://dominicstross.github.io/cdya,,FALSE,,,
 Calendly,mypwa://open,Comms,FALSE,,,
-Google Drive,https://drive.google.com/drive/u/0/home?lfhs=2,,FALSE,,,
-Google Contacts,https://contacts.google.com/?lfhs=2,,FALSE,,,
 Verbum,myverbum://open,,FALSE,,,
-Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,,FALSE,,,
-Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,,FALSE,,,
 KIS,https://sites.google.com/seu.edu/kinesiology/home,,FALSE,,,
 VS Code,myvscode://,,FALSE,,,
 J1 Web,https://launcher.myapps.microsoft.com/api/signin/10a63d3f-fe6d-475b-8be8-7cade1922c74?tenantId=1b6e8279-9289-44a9-9d1e-8806ef197697,,FALSE,,,
 MyApps,https://myapps.microsoft.com/,,FALSE,,,
 Slide Studio,myslidestudio://open,,FALSE,,,
+Lift Log,,,FALSE,,,
+Google Drive,https://drive.google.com/drive/u/0/home?lfhs=2,,FALSE,,,
+Google Contacts,https://contacts.google.com/?lfhs=2,,FALSE,,,
+Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,,FALSE,??,,
+Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,emoji: 📞,V,Calls and voicemails
+Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,emoji: 💬,M,SMS and RCS web messaging
+Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,,FALSE,,,
+Gemini,mygemini://open,AI,TRUE,✨,A,Gemini AI assistant
+Gemini Notebook,mynotebook://open,AI,TRUE,📓,N,Research notebooks and sources
