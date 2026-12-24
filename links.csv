@@ -6,7 +6,7 @@ Outlook,ms-outlook://,Comms,TRUE,📧,E,Email and calendar
 Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,emoji: 💬,M,SMS and RCS web messaging
 myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,🔥,F,Southeastern University portal
 JICS,https://jics.seu.edu/ICS/Academics/Student_Home.jnz?portlet=AddDrop_Courses&screen=Advanced+Course+Search&screenType=next,Academic,TRUE,🎓,J,SEU campus portal
-GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,??,G,GTD Task Manager
+GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,,G,GTD Task Manager
 Zotero,myzotero://open,Knowledge,TRUE,📚,Z,Citations and research library
 GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,💻,,Repositories and code
 Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,emoji: 📞,V,Calls and voicemails
