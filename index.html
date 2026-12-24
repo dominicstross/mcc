@@ -247,15 +247,30 @@
     function createCard(item, large = false) {
       const displayEmoji = item.icon.replace(/^emoji:/, '').trim();
       const faviconUrl = getFaviconUrl(item.url, item.icon);
-      const sizeClass = large ? 'w-7 h-7' : 'w-6 h-6';
-      const emojiSize = large ? 'text-2xl' : 'text-xl';
+      const sizeClass = large ? 'w-7 h-7' : 'w-5 h-5';
+      const emojiSize = large ? 'text-2xl' : 'text-lg';
       const iconHtml = faviconUrl
         ? `<img src="${faviconUrl}" alt="" class="${sizeClass} rounded object-contain shrink-0" onerror="this.outerHTML='<span class=\\'${emojiSize}\\'>${displayEmoji}</span>'">`
         : `<span class="${emojiSize}">${displayEmoji}</span>`;
 
+      // Compact layout for "All Apps" tab (Icon, Title, Shortcut only)
+      if (!large) {
+        return `
+          <a href="${item.url}" target="${item.url.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer"
+             class="group flex items-center justify-between gap-2 bg-surface hover:bg-card border border-gray-800 hover:border-accent/60 rounded-lg px-3 py-2 transition duration-150">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${iconHtml}
+              <h3 class="text-sm font-medium text-white group-hover:text-indigo-300 transition truncate">${item.name}</h3>
+            </div>
+            ${item.shortcut ? `<kbd class="text-[10px] font-mono bg-gray-900 border border-gray-700 text-gray-400 px-1.5 py-0.5 rounded shrink-0">${item.shortcut}</kbd>` : ''}
+          </a>
+        `;
+      }
+
+      // Full layout for "Top 10" tab
       return `
         <a href="${item.url}" target="${item.url.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer"
-           class="group flex flex-col justify-between bg-surface hover:bg-card border border-gray-800 hover:border-accent/60 rounded-xl ${large ? 'p-5' : 'p-4'} transition duration-150">
+           class="group flex flex-col justify-between bg-surface hover:bg-card border border-gray-800 hover:border-accent/60 rounded-xl p-5 transition duration-150">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-3">
               ${iconHtml}
@@ -306,9 +321,9 @@
         }, {});
 
         container.innerHTML = Object.entries(grouped).map(([category, items]) => `
-          <section>
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">${category}</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          <section class="mb-5">
+            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">${category}</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
               ${items.map(item => createCard(item, false)).join('')}
             </div>
           </section>
