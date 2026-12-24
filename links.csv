@@ -1,4 +1,4 @@
-Name,URL,Category,Top10,Icon/[app].png,Shortcut,Description
+Name,URL,Category,Top10,Icon,Shortcut,Description
 Obsidian,obsidian://open,Knowledge,TRUE,🟣,O,Open local Obsidian vault
 Outlook,ms-outlook://,Comms,TRUE,icons/outlook.png,E,Email and calendar
 myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,🔥,F,Southeastern University portal
