@@ -1,5 +1,5 @@
 Name,URL,Category,Top10,Icon,Shortcut,Description
-Obsidian,obsidian://open,Knowledge,TRUE,🟣,O,Open local Obsidian vault
+Obsidian,obsidian://open,Knowledge,TRUE,icons/obsidian.png,O,Open local Obsidian vault
 Outlook,ms-outlook://,Comms,TRUE,icons/outlook.png,E,Email and calendar
 myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,🔥,F,Southeastern University portal
 JICS,https://jics.seu.edu/ICS/Academics/Student_Home.jnz?portlet=AddDrop_Courses&screen=Advanced+Course+Search&screenType=next,Academic,TRUE,🎓,J,SEU campus portal
@@ -8,24 +8,24 @@ Zotero,myzotero://open,Knowledge,TRUE,📚,Z,Citations and research library
 GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,💻,,Repositories and code
 Calibre,mycalibre://open,Knowledge,FALSE,📖,C,E-book library manager
 Habit Tracker,https://dominicstross.github.io/habit_tracker,Productivity,FALSE,,,
-IK,https://dominicstross.github.io/kins2203-ik,Course,FALSE,,,
-KP1,https://dominicstross.github.io/kins4013-kp1,Course,FALSE,,,
-DFWT,https://dominicstross.github.io/kins4503-dfwt,Course,FALSE,,,
-PX,https://dominicstross.github.io/kins4403-px,Course,FALSE,,,
+IK,https://dominicstross.github.io/kins2203-ik,Course,FALSE,icons/ik.png,,
+KP1,https://dominicstross.github.io/kins4013-kp1,Course,FALSE,icons/kp1.png,,
+DFWT,https://dominicstross.github.io/kins4503-dfwt,Course,FALSE,icons/dfwt.png,,
+PX,https://dominicstross.github.io/kins4403-px,Course,FALSE,icons/px.png,,
 CDYA,https://dominicstross.github.io/cdya,,FALSE,,,
 Calendly,mypwa://open,Comms,FALSE,icons/calendly.png,,
-Verbum,myverbum://open,,FALSE,,,
-KIS,https://sites.google.com/seu.edu/kinesiology/home,,FALSE,,,
-VS Code,myvscode://,,FALSE,,,
+Verbum,myverbum://open,,FALSE,icons/verbum.png,,
+KIS,https://sites.google.com/seu.edu/kinesiology/home,,FALSE,icons/kis.png,,
+VS Code,myvscode://,,FALSE,icons/vscode.png,,
 J1 Web,https://launcher.myapps.microsoft.com/api/signin/10a63d3f-fe6d-475b-8be8-7cade1922c74?tenantId=1b6e8279-9289-44a9-9d1e-8806ef197697,Academic,FALSE,icons/j1web.png,,
 MyApps,https://myapps.microsoft.com/,,FALSE,icons/myapps.png,,
-Slide Studio,myslidestudio://open,,FALSE,,,
-Lift Log,,,FALSE,,,
-Google Drive,https://drive.google.com/drive/u/0/home?lfhs=2,,FALSE,,,
+Slide Studio,myslidestudio://open,,FALSE,icons/slidestudio.png,,
+Lift Log,,,FALSE,🟣,,
+Google Drive,https://drive.google.com/drive/u/0/home?lfhs=2,,FALSE,icons/gdrive.png,,
 Google Contacts,https://contacts.google.com/?lfhs=2,,FALSE,icons/contacts.png,,
 Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,,FALSE,icons/calendar.png,,
 Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,icons/voice.png,V,Calls and voicemails
 Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,icons/messages.png,M,SMS and RCS web messaging
-Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,,FALSE,,,
+Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,,FALSE,icons/gmail.png,,
 Gemini,mygemini://open,AI,TRUE,✨,A,Gemini AI assistant
 Gemini Notebook,mynotebook://open,AI,TRUE,📓,N,Research notebooks and sources
