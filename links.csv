@@ -8,10 +8,10 @@ Zotero,myzotero://open,Knowledge,TRUE,icons/zotero.png,Z,Citations and research 
 GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,💻,,Repositories and code
 Calibre,mycalibre://open,Knowledge,FALSE,icons/calibre.png,C,E-book library manager
 Habit Tracker,https://dominicstross.github.io/habit_tracker,Productivity,FALSE,icons/habittracker.png,,
-IK,https://dominicstross.github.io/kins2203-ik,Course,FALSE,icons/ik.png,,
-KP1,https://dominicstross.github.io/kins4013-kp1,Course,FALSE,icons/kp1.png,,
-DFWT,https://dominicstross.github.io/kins4503-dfwt,Course,FALSE,icons/dfwt.png,,
-PX,https://dominicstross.github.io/kins4403-px,Course,FALSE,icons/px.png,,
+IK,https://dominicstross.github.io/kins2203-ik,Courses,FALSE,icons/ik.png,,
+KP1,https://dominicstross.github.io/kins4013-kp1,Courses,FALSE,icons/kp1.png,,
+DFWT,https://dominicstross.github.io/kins4503-dfwt,Courses,FALSE,icons/dfwt.png,,
+PX,https://dominicstross.github.io/kins4403-px,Courses,FALSE,icons/px.png,,
 CDYA,https://dominicstross.github.io/cdya,,FALSE,icons/cdya.png,,
 Calendly,mypwa://open,Comms,FALSE,icons/calendly.png,,
 Verbum,myverbum://open,,FALSE,icons/verbum.png,,
