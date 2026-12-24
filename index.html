@@ -264,6 +264,51 @@
       `;
     }
 
+    // Render View
+    function render() {
+      const container = document.getElementById('appContainer');
+      const query = searchQuery.toLowerCase();
+
+      const filtered = allLinks.filter(item => {
+        const matchesTab = currentTab === 'all' || item.top10;
+        const matchesSearch = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query);
+        return matchesTab && matchesSearch;
+      });
+
+      document.getElementById('appCount').textContent = `${filtered.length} app${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-sm text-gray-500">No matching apps found.</p>`;
+        return;
+      }
+
+      if (currentTab === 'top10') {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${filtered.map(item => createCard(item, true)).join('')}
+          </div>
+        `;
+      } else {
+        const grouped = filtered.reduce((acc, item) => {
+          acc[item.category] = acc[item.category] || [];
+          acc[item.category].push(item);
+          return acc;
+        }, {});
+
+        container.innerHTML = Object.entries(grouped).map(([category, items]) => `
+          <section>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">${category}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              ${items.map(item => createCard(item, false)).join('')}
+            </div>
+          </section>
+        `).join('');
+      }
+    }
+
     // Tabs
     const tabTop10 = document.getElementById('tabTop10');
     const tabAll = document.getElementById('tabAll');
