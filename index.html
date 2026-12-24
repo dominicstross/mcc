@@ -5,9 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mission Command Center</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -16,115 +18,67 @@
           colors: {
             surface: '#111827',
             card: '#1f2937',
-            border: '#374151',
             accent: '#6366f1'
           }
         }
       }
-    }
-<script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          surface: '#111827',
-          card: '#1f2937',
-          accent: '#6366f1'
-        }
-      }
-    }
-  }
-</script>
-
-<script>
-  if (localStorage.getItem('mcc-theme') === 'light') {
-    document.documentElement.classList.remove('dark');
-  } else {
-    document.documentElement.classList.add('dark'); // Default to dark
-  }
-</script>
-
+    };
   </script>
-  <link rel="icon" type="image/png" href="./favicon.png" />
-<link rel="manifest" href="./manifest.json" />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    if (localStorage.getItem('mcc-theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+  <!-- PapaParse for CSV loading -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 </head>
 
 <body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 min-h-screen transition-colors duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
 
     <!-- Header -->
-    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-white">Mission Command Center</h1>
-        <p id="clock" class="text-sm text-gray-400 mt-1"></p>
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3">
+        <img src="favicon.png" alt="MCC Logo" class="w-9 h-9 rounded-lg object-contain"
+          onerror="this.style.display='none'" />
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">Mission Command Center</h1>
+          <p id="appCount" class="text-xs text-gray-500 dark:text-gray-400">Loading apps...</p>
+        </div>
       </div>
-      <div class="relative w-full md:w-80">
-        <input id="searchInput" type="text" placeholder="Search apps... (press /)"
-          class="w-full bg-surface border border-border rounded-lg px-4 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent" />
+
+      <div class="flex items-center gap-2">
+        <!-- Search -->
+        <input id="searchInput" type="text" placeholder="Search apps..."
+          class="w-full sm:w-64 px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-surface text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" type="button" title="Toggle light/dark theme"
+          class="flex items-center justify-center w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-surface text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-card transition shrink-0">
+          <span id="themeIcon" class="text-base">☀️</span>
+        </button>
       </div>
-<button id="themeToggle"
-        type="button"
-        title="Toggle light/dark theme"
-        class="flex items-center justify-center w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-surface text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-card transition">
-  <span id="themeIcon" class="text-base">☀️</span>
-</button>
     </header>
 
     <!-- Tabs -->
-    <div class="flex items-center justify-between border-b border-gray-800 mb-6">
-      <div class="flex gap-2">
-        <button id="tabTop10" class="px-4 py-2.5 text-sm font-medium border-b-2 border-accent text-white transition">
-          Top 10
-        </button>
-        <button id="tabAll"
-          class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-white transition">
-          All Apps
-        </button>
-      </div>
-      <span id="appCount" class="text-xs text-gray-500"></span>
+    <div class="flex items-center gap-2 mb-6 border-b border-gray-200 dark:border-gray-800 pb-3">
+      <button id="tabTop10" type="button"
+        class="px-4 py-1.5 text-sm font-medium rounded-lg transition bg-indigo-600 text-white shadow-sm">
+        Top 10
+      </button>
+      <button id="tabAll" type="button"
+        class="px-4 py-1.5 text-sm font-medium rounded-lg transition text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-800">
+        All Apps
+      </button>
     </div>
 
-    <!-- Main Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-      <!-- App Grid Area -->
-      <main id="appContainer" class="lg:col-span-3 space-y-8"></main>
-
-      <!-- Side Scratchpad -->
-      <aside class="lg:col-span-1">
-        <div class="bg-surface border border-gray-800 rounded-xl p-4 sticky top-6">
-          <div class="flex items-center justify-between mb-2 gap-2">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Scratchpad</h2>
-            <span id="saveStatus" class="text-[11px] text-gray-500">Auto-saved</span>
-          </div>
-
-          <!-- Scratchpad Action Buttons -->
-          <div class="flex items-center gap-1.5 mb-2">
-            <button id="togglePreview"
-              class="text-[11px] font-medium px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 transition">
-              Preview
-            </button>
-            <button id="copyNotes"
-              class="text-[11px] font-medium px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 transition"
-              title="Copy raw Markdown">
-              Copy
-            </button>
-            <button id="clearNotes"
-              class="text-[11px] font-medium px-2.5 py-1 rounded bg-gray-800 hover:bg-red-900/60 hover:text-red-300 text-gray-400 transition ml-auto"
-              title="Clear scratchpad">
-              Clear
-            </button>
-          </div>
-
-          <textarea id="scratchpad" rows="12"
-            placeholder="Supports **bold**, *italic*, - lists, and [links](https://...)"
-            class="w-full bg-gray-950 border border-gray-800 rounded-lg p-3 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-accent resize-y font-mono"></textarea>
-
-          <div id="scratchpadPreview"
-            class="hidden w-full min-h-[18rem] bg-gray-950 border border-gray-800 rounded-lg p-3 text-sm text-gray-200 space-y-2 overflow-y-auto [&_h1]:text-base [&_h1]:font-bold [&_h2]:text-sm [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-indigo-400 [&_a]:underline [&_code]:bg-gray-800 [&_code]:px-1 [&_code]:rounded [&_code]:text-xs">
-          </div>
-        </div>
-      </aside>
-    </div>
+    <!-- App Cards Container -->
+    <main id="appContainer"></main>
   </div>
 
   <script>
@@ -132,79 +86,43 @@
     let currentTab = 'top10';
     let searchQuery = '';
 
-    // Clock
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('clock').textContent = now.toLocaleString(undefined, {
-        weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
-      });
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function updateThemeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
     }
-    updateClock();
-    setInterval(updateClock, 10000);
 
-    // Scratchpad (localStorage)
-    const scratchpad = document.getElementById('scratchpad');
-    const saveStatus = document.getElementById('saveStatus');
-    scratchpad.value = localStorage.getItem('command_center_notes') || '';
+    updateThemeUI();
 
-    scratchpad.addEventListener('input', () => {
-      localStorage.setItem('command_center_notes', scratchpad.value);
-      saveStatus.textContent = 'Saved';
-      setTimeout(() => saveStatus.textContent = 'Auto-saved', 1000);
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('mcc-theme', isDark ? 'dark' : 'light');
+      updateThemeUI();
     });
 
-    // Markdown Preview Toggle
-    const togglePreview = document.getElementById('togglePreview');
-    const scratchpadPreview = document.getElementById('scratchpadPreview');
-    let isPreview = false;
+    // Tab Switching (with high-contrast active/inactive classes)
+    const tabTop10 = document.getElementById('tabTop10');
+    const tabAll = document.getElementById('tabAll');
+    const ACTIVE_TAB = 'px-4 py-1.5 text-sm font-medium rounded-lg transition bg-indigo-600 text-white shadow-sm';
+    const INACTIVE_TAB = 'px-4 py-1.5 text-sm font-medium rounded-lg transition text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-800';
 
-    togglePreview.addEventListener('click', () => {
-      isPreview = !isPreview;
-      if (isPreview) {
-        scratchpadPreview.innerHTML = marked.parse(scratchpad.value || '*Nothing here yet.*');
-        scratchpad.classList.add('hidden');
-        scratchpadPreview.classList.remove('hidden');
-        togglePreview.textContent = 'Edit';
-      } else {
-        scratchpadPreview.classList.add('hidden');
-        scratchpad.classList.remove('hidden');
-        togglePreview.textContent = 'Preview';
-        scratchpad.focus();
-      }
-    });
+    function setTab(tab) {
+      currentTab = tab;
+      tabTop10.className = tab === 'top10' ? ACTIVE_TAB : INACTIVE_TAB;
+      tabAll.className = tab === 'all' ? ACTIVE_TAB : INACTIVE_TAB;
+      render();
+    }
 
-    // Copy raw Markdown to clipboard
-    const copyNotes = document.getElementById('copyNotes');
-    copyNotes.addEventListener('click', async () => {
-      if (!scratchpad.value) return;
-      try {
-        await navigator.clipboard.writeText(scratchpad.value);
-        copyNotes.textContent = 'Copied!';
-        copyNotes.classList.add('text-emerald-400');
-        setTimeout(() => {
-          copyNotes.textContent = 'Copy';
-          copyNotes.classList.remove('text-emerald-400');
-        }, 1500);
-      } catch {
-        // Fallback if clipboard API is blocked
-        scratchpad.select();
-        document.execCommand('copy');
-      }
-    });
+    tabTop10.addEventListener('click', () => setTab('top10'));
+    tabAll.addEventListener('click', () => setTab('all'));
 
-    // Clear Scratchpad
-    const clearNotes = document.getElementById('clearNotes');
-    clearNotes.addEventListener('click', () => {
-      if (!scratchpad.value) return;
-      if (confirm('Clear all notes from your scratchpad?')) {
-        scratchpad.value = '';
-        localStorage.removeItem('command_center_notes');
-        saveStatus.textContent = 'Cleared';
-        setTimeout(() => saveStatus.textContent = 'Auto-saved', 1200);
-        if (isPreview) {
-          scratchpadPreview.innerHTML = marked.parse('*Nothing here yet.*');
-        }
-      }
+    // Search
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      render();
     });
 
     // Load CSV
@@ -215,39 +133,33 @@
         skipEmptyLines: true,
         complete: (results) => {
           allLinks = results.data.map(row => ({
-            name: (row.Name || '').trim(),
-            url: (row.URL || '#').trim(),
-            category: (row.Category || 'General').trim(),
-            top10: String(row.Top10 || '').trim().toUpperCase() === 'TRUE' || String(row.Top10 || '').trim() === '1',
-            icon: (row.Icon || '🔗').trim(),
-            shortcut: (row.Shortcut || '').trim().toUpperCase(),
-            description: (row.Description || '').trim()
+            name: (row.Name || row.name || '').trim(),
+            url: (row.URL || row.url || '#').trim(),
+            category: (row.Category || row.category || 'General').trim(),
+            top10: String(row.Top10 || row.top10 || '').trim().toUpperCase() === 'TRUE' || String(row.Top10 || row.top10 || '').trim() === '1',
+            icon: (row.Icon || row['Icon/excel'] || row.icon || '🔗').trim(),
+            shortcut: (row.Shortcut || row.shortcut || '').trim().toUpperCase(),
+            description: (row.Description || row.description || '').trim()
           }));
           render();
         },
         error: () => {
           document.getElementById('appContainer').innerHTML =
-            `<div class="bg-red-950/40 border border-red-800 text-red-200 p-4 rounded-xl text-sm">
+            `<div class="bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 text-red-700 dark:text-red-200 p-4 rounded-xl text-sm">
               Could not load <code>links.csv</code>. Make sure both files are in the same folder and served via HTTP/GitHub Pages.
             </div>`;
         }
       });
     }
 
-    // Get Favicon URL (Direct for GitHub Pages repos, Google S2 API for everything else)
+    // Get Favicon URL
     function getFaviconUrl(url, iconValue) {
-      // Force emoji if the CSV Icon column starts with "emoji:"
       if (iconValue && iconValue.startsWith('emoji:')) {
         return null;
       }
-
-      // Use local PNG icons from the repo's icons/ folder
       if (iconValue && (iconValue.startsWith('icons/') || iconValue.startsWith('./icons/'))) {
         return iconValue;
       }
-
-
-      // Optional: if you ever put a direct image URL or path in the CSV Icon column, use it
       if (iconValue && (iconValue.startsWith('http://') || iconValue.startsWith('https://') || /\.(png|ico|svg|jpg|jpeg|webp)$/i.test(iconValue))) {
         return iconValue;
       }
@@ -256,7 +168,6 @@
         if (!url.startsWith('http://') && !url.startsWith('https://')) return null;
         const parsed = new URL(url);
 
-        // GitHub Pages under dominicstross.github.io/{repo-name}
         if (parsed.hostname === 'dominicstross.github.io') {
           const segments = parsed.pathname.split('/').filter(Boolean);
           if (segments.length > 0) {
@@ -264,7 +175,6 @@
           }
         }
 
-        // Everything else uses Google S2 API
         return `https://www.google.com/s2/favicons?domain=${parsed.hostname}&sz=64`;
       } catch {
         return null;
@@ -281,16 +191,16 @@
         ? `<img src="${faviconUrl}" alt="" class="${sizeClass} rounded object-contain shrink-0" onerror="this.outerHTML='<span class=\\'${emojiSize}\\'>${displayEmoji}</span>'">`
         : `<span class="${emojiSize}">${displayEmoji}</span>`;
 
-      // Compact layout for "All Apps" tab (Icon, Title, Shortcut only)
+      // Compact layout for "All Apps" tab
       if (!large) {
         return `
           <a href="${item.url}" target="${item.url.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer"
-             class="group flex items-center justify-between gap-2 bg-surface hover:bg-card border border-gray-800 hover:border-accent/60 rounded-lg px-3 py-2 transition duration-150">
+             class="group flex items-center justify-between gap-2 bg-white hover:bg-gray-50 dark:bg-surface dark:hover:bg-card border border-gray-200 dark:border-gray-800 hover:border-accent/60 rounded-lg px-3 py-2 transition duration-150 shadow-sm dark:shadow-none">
             <div class="flex items-center gap-2.5 min-w-0">
               ${iconHtml}
-              <h3 class="text-sm font-medium text-white group-hover:text-indigo-300 transition truncate">${item.name}</h3>
+              <h3 class="text-sm font-medium text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition truncate">${item.name}</h3>
             </div>
-            ${item.shortcut ? `<kbd class="text-[10px] font-mono bg-gray-900 border border-gray-700 text-gray-400 px-1.5 py-0.5 rounded shrink-0">${item.shortcut}</kbd>` : ''}
+            ${item.shortcut ? `<kbd class="text-[10px] font-mono bg-gray-100 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 px-1.5 py-0.5 rounded shrink-0">${item.shortcut}</kbd>` : ''}
           </a>
         `;
       }
@@ -298,18 +208,18 @@
       // Full layout for "Top 10" tab
       return `
         <a href="${item.url}" target="${item.url.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer"
-           class="group flex flex-col justify-between bg-surface hover:bg-card border border-gray-800 hover:border-accent/60 rounded-xl p-5 transition duration-150">
+           class="group flex flex-col justify-between bg-white hover:bg-gray-50 dark:bg-surface dark:hover:bg-card border border-gray-200 dark:border-gray-800 hover:border-accent/60 rounded-xl p-5 transition duration-150 shadow-sm dark:shadow-none">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-3">
               ${iconHtml}
               <div>
-                <h3 class="font-semibold text-white group-hover:text-indigo-300 transition">${item.name}</h3>
+                <h3 class="font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition">${item.name}</h3>
                 <span class="text-[11px] uppercase tracking-wider text-gray-500">${item.category}</span>
               </div>
             </div>
-            ${item.shortcut ? `<kbd class="text-[11px] font-mono bg-gray-900 border border-gray-700 text-gray-400 px-1.5 py-0.5 rounded">${item.shortcut}</kbd>` : ''}
+            ${item.shortcut ? `<kbd class="text-[11px] font-mono bg-gray-100 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 px-1.5 py-0.5 rounded">${item.shortcut}</kbd>` : ''}
           </div>
-          ${item.description ? `<p class="text-xs text-gray-400 mt-3 line-clamp-2">${item.description}</p>` : ''}
+          ${item.description ? `<p class="text-xs text-gray-600 dark:text-gray-400 mt-3 line-clamp-2">${item.description}</p>` : ''}
         </a>
       `;
     }
@@ -350,7 +260,7 @@
 
         container.innerHTML = Object.entries(grouped).map(([category, items]) => `
           <section class="mb-5">
-            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">${category}</h2>
+            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">${category}</h2>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
               ${items.map(item => createCard(item, false)).join('')}
             </div>
@@ -359,48 +269,7 @@
       }
     }
 
-    // Tabs
-    const tabTop10 = document.getElementById('tabTop10');
-    const tabAll = document.getElementById('tabAll');
-
-    function setTab(tab) {
-      currentTab = tab;
-      if (tab === 'top10') {
-        tabTop10.className = 'px-4 py-2.5 text-sm font-medium border-b-2 border-accent text-white transition';
-        tabAll.className = 'px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-white transition';
-      } else {
-        tabAll.className = 'px-4 py-2.5 text-sm font-medium border-b-2 border-accent text-white transition';
-        tabTop10.className = 'px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-white transition';
-      }
-      render();
-    }
-
-    tabTop10.addEventListener('click', () => setTab('top10'));
-    tabAll.addEventListener('click', () => setTab('all'));
-
-    // Search
-    const searchInput = document.getElementById('searchInput');
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      render();
-    });
-
-    // Keyboard shortcuts
-    document.addEventListener('keydown', (e) => {
-      const activeTag = document.activeElement.tagName;
-      if ((e.key === '/' || (e.ctrlKey && e.key.toLowerCase() === 'k')) && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
-        e.preventDefault();
-        searchInput.focus();
-        return;
-      }
-      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
-
-      const match = allLinks.find(item => item.shortcut === e.key.toUpperCase());
-      if (match) {
-        window.open(match.url, match.url.startsWith('http') ? '_blank' : '_self');
-      }
-    });
-
+    // Initialize
     loadCSV();
   </script>
 </body>
