@@ -1,4 +1,4 @@
-Name,URL,Category,Top10,Icon,Shortcut,Description
+Name,URL,Category,Top10,Icon/excel.png,Shortcut,Description
 Obsidian,obsidian://open,Knowledge,TRUE,🟣,O,Open local Obsidian vault
 Outlook,ms-outlook://,Comms,TRUE,📧,E,Email and calendar
 myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,🔥,F,Southeastern University portal
@@ -23,7 +23,7 @@ Slide Studio,myslidestudio://open,,FALSE,,,
 Lift Log,,,FALSE,,,
 Google Drive,https://drive.google.com/drive/u/0/home?lfhs=2,,FALSE,,,
 Google Contacts,https://contacts.google.com/?lfhs=2,,FALSE,,,
-Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,,FALSE,??,,
+Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,,FALSE,,,
 Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,emoji: 📞,V,Calls and voicemails
 Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,emoji: 💬,M,SMS and RCS web messaging
 Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,,FALSE,,,

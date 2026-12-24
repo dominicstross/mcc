@@ -213,6 +213,12 @@
         return null;
       }
 
+      // Use local PNG icons from the repo's icons/ folder
+      if (iconValue && (iconValue.startsWith('icons/') || iconValue.startsWith('./icons/'))) {
+        return iconValue;
+      }
+
+
       // Optional: if you ever put a direct image URL or path in the CSV Icon column, use it
       if (iconValue && (iconValue.startsWith('http://') || iconValue.startsWith('https://') || /\.(png|ico|svg|jpg|jpeg|webp)$/i.test(iconValue))) {
         return iconValue;
