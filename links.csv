@@ -1,7 +1,7 @@
 ,Name,URL,Category,Top10,Icon,Shortcut,Description
 TRUE,Obsidian,obsidian://open,Knowledge,TRUE,🟣,O,Open local Obsidian vault
-FALSE,Gemini,mygemini://open,AI,TRUE,✨,A,Gemini AI assistant
-FALSE,Gemini Notebook,mynotebook://open,AI,TRUE,📓,N,Research notebooks and sources
+TRUE,Gemini,mygemini://open,AI,TRUE,✨,A,Gemini AI assistant
+TRUE,Gemini Notebook,mynotebook://open,AI,TRUE,📓,N,Research notebooks and sources
 TRUE,Outlook,ms-outlook://,Comms,TRUE,📧,E,Email and calendar
 TRUE,Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,💬,M,SMS and RCS web messaging
 TRUE,myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,🔥,F,Southeastern University portal
@@ -10,7 +10,7 @@ TRUE,GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,??,G,GTD T
 TRUE,Zotero,myzotero://open,Knowledge,TRUE,📚,Z,Citations and research library
 TRUE,GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,💻,,Repositories and code
 TRUE,Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,📞,V,Calls and voicemails
-FALSE,Calibre,https://calibre-ebook.com,Knowledge,FALSE,📖,C,E-book library manager
+FALSE,Calibre,mycalibre://open,Knowledge,FALSE,📖,C,E-book library manager
 TRUE,Habit Tracker,https://dominicstross.github.io/habit_tracker,Productivity,FALSE,,,
 TRUE,IK,https://dominicstross.github.io/kins2203-ik,Course,FALSE,,,
 TRUE,KP1,https://dominicstross.github.io/kins4013-kp1,Course,FALSE,,,
