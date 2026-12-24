@@ -1,18 +1,18 @@
 Name,URL,Category,Top10,Icon,Shortcut,Description
 Obsidian,obsidian://open,Knowledge,TRUE,icons/obsidian.png,O,Open local Obsidian vault
 Outlook,ms-outlook://,Comms,TRUE,icons/outlook.png,E,Email and calendar
-myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,🔥,F,Southeastern University portal
+myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,icons/myfire.png,F,Southeastern University portal
 JICS,https://jics.seu.edu/ICS/Academics/Student_Home.jnz?portlet=AddDrop_Courses&screen=Advanced+Course+Search&screenType=next,Academic,TRUE,🎓,J,SEU campus portal
 GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,,G,GTD Task Manager
-Zotero,myzotero://open,Knowledge,TRUE,📚,Z,Citations and research library
+Zotero,myzotero://open,Knowledge,TRUE,icons/zotero.png,Z,Citations and research library
 GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,💻,,Repositories and code
-Calibre,mycalibre://open,Knowledge,FALSE,📖,C,E-book library manager
-Habit Tracker,https://dominicstross.github.io/habit_tracker,Productivity,FALSE,,,
+Calibre,mycalibre://open,Knowledge,FALSE,icons/calibre.png,C,E-book library manager
+Habit Tracker,https://dominicstross.github.io/habit_tracker,Productivity,FALSE,icons/habittracker.png,,
 IK,https://dominicstross.github.io/kins2203-ik,Course,FALSE,icons/ik.png,,
 KP1,https://dominicstross.github.io/kins4013-kp1,Course,FALSE,icons/kp1.png,,
 DFWT,https://dominicstross.github.io/kins4503-dfwt,Course,FALSE,icons/dfwt.png,,
 PX,https://dominicstross.github.io/kins4403-px,Course,FALSE,icons/px.png,,
-CDYA,https://dominicstross.github.io/cdya,,FALSE,,,
+CDYA,https://dominicstross.github.io/cdya,,FALSE,icons/cdya.png,,
 Calendly,mypwa://open,Comms,FALSE,icons/calendly.png,,
 Verbum,myverbum://open,,FALSE,icons/verbum.png,,
 KIS,https://sites.google.com/seu.edu/kinesiology/home,,FALSE,icons/kis.png,,
@@ -27,5 +27,10 @@ Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,,FALSE,ic
 Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,icons/voice.png,V,Calls and voicemails
 Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,icons/messages.png,M,SMS and RCS web messaging
 Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,,FALSE,icons/gmail.png,,
-Gemini,mygemini://open,AI,TRUE,✨,A,Gemini AI assistant
-Gemini Notebook,mynotebook://open,AI,TRUE,📓,N,Research notebooks and sources
+Gemini,mygemini://open,AI,TRUE,icons/gemini.png,A,Gemini AI assistant
+Gemini Notebook,mynotebook://open,AI,TRUE,icons/notebook.png,N,Research notebooks and sources
+,,,,✨,,
+,,,,📓,,
+,,,,📚,,
+,,,,📖,,
+,,,,🔥,,
