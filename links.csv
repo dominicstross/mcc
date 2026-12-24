@@ -1,6 +1,6 @@
-Name,URL,Category,Top10,Icon/excel.png,Shortcut,Description
+Name,URL,Category,Top10,Icon/[app].png,Shortcut,Description
 Obsidian,obsidian://open,Knowledge,TRUE,🟣,O,Open local Obsidian vault
-Outlook,ms-outlook://,Comms,TRUE,📧,E,Email and calendar
+Outlook,ms-outlook://,Comms,TRUE,icons/outlook.png,E,Email and calendar
 myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,🔥,F,Southeastern University portal
 JICS,https://jics.seu.edu/ICS/Academics/Student_Home.jnz?portlet=AddDrop_Courses&screen=Advanced+Course+Search&screenType=next,Academic,TRUE,🎓,J,SEU campus portal
 GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,,G,GTD Task Manager
@@ -13,19 +13,19 @@ KP1,https://dominicstross.github.io/kins4013-kp1,Course,FALSE,,,
 DFWT,https://dominicstross.github.io/kins4503-dfwt,Course,FALSE,,,
 PX,https://dominicstross.github.io/kins4403-px,Course,FALSE,,,
 CDYA,https://dominicstross.github.io/cdya,,FALSE,,,
-Calendly,mypwa://open,Comms,FALSE,,,
+Calendly,mypwa://open,Comms,FALSE,icons/calendly.png,,
 Verbum,myverbum://open,,FALSE,,,
 KIS,https://sites.google.com/seu.edu/kinesiology/home,,FALSE,,,
 VS Code,myvscode://,,FALSE,,,
 J1 Web,https://launcher.myapps.microsoft.com/api/signin/10a63d3f-fe6d-475b-8be8-7cade1922c74?tenantId=1b6e8279-9289-44a9-9d1e-8806ef197697,Academic,FALSE,icons/j1web.png,,
-MyApps,https://myapps.microsoft.com/,,FALSE,,,
+MyApps,https://myapps.microsoft.com/,,FALSE,icons/myapps.png,,
 Slide Studio,myslidestudio://open,,FALSE,,,
 Lift Log,,,FALSE,,,
 Google Drive,https://drive.google.com/drive/u/0/home?lfhs=2,,FALSE,,,
-Google Contacts,https://contacts.google.com/?lfhs=2,,FALSE,,,
-Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,,FALSE,,,
-Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,emoji: 📞,V,Calls and voicemails
-Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,emoji: 💬,M,SMS and RCS web messaging
+Google Contacts,https://contacts.google.com/?lfhs=2,,FALSE,icons/contacts.png,,
+Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,,FALSE,icons/calendar.png,,
+Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,icons/voice.png,V,Calls and voicemails
+Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,icons/messages.png,M,SMS and RCS web messaging
 Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,,FALSE,,,
 Gemini,mygemini://open,AI,TRUE,✨,A,Gemini AI assistant
 Gemini Notebook,mynotebook://open,AI,TRUE,📓,N,Research notebooks and sources
