@@ -205,12 +205,32 @@
       });
     }
 
-    // Get Favicon URL via Google S2 API
-    function getFaviconUrl(url) {
+    // Get Favicon URL (Direct for GitHub Pages repos, Google S2 API for everything else)
+    function getFaviconUrl(url, iconValue) {
+      // Force emoji if the CSV Icon column starts with "emoji:"
+      if (iconValue && iconValue.startsWith('emoji:')) {
+        return null;
+      }
+
+      // Optional: if you ever put a direct image URL or path in the CSV Icon column, use it
+      if (iconValue && (iconValue.startsWith('http://') || iconValue.startsWith('https://') || /\.(png|ico|svg|jpg|jpeg|webp)$/i.test(iconValue))) {
+        return iconValue;
+      }
+
       try {
         if (!url.startsWith('http://') && !url.startsWith('https://')) return null;
-        const domain = new URL(url).hostname;
-        return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+        const parsed = new URL(url);
+
+        // GitHub Pages under dominicstross.github.io/{repo-name}
+        if (parsed.hostname === 'dominicstross.github.io') {
+          const segments = parsed.pathname.split('/').filter(Boolean);
+          if (segments.length > 0) {
+            return `https://dominicstross.github.io/${segments[0]}/favicon.png`;
+          }
+        }
+
+        // Everything else uses Google S2 API
+        return `https://www.google.com/s2/favicons?domain=${parsed.hostname}&sz=64`;
       } catch {
         return null;
       }
@@ -218,12 +238,13 @@
 
     // Render Card
     function createCard(item, large = false) {
-      const faviconUrl = getFaviconUrl(item.url);
+      const displayEmoji = item.icon.replace(/^emoji:/, '').trim();
+      const faviconUrl = getFaviconUrl(item.url, item.icon);
       const sizeClass = large ? 'w-7 h-7' : 'w-6 h-6';
       const emojiSize = large ? 'text-2xl' : 'text-xl';
       const iconHtml = faviconUrl
-        ? `<img src="${faviconUrl}" alt="" class="${sizeClass} rounded object-contain shrink-0" onerror="this.outerHTML='<span class=\\'${emojiSize}\\'>${item.icon}</span>'">`
-        : `<span class="${emojiSize}">${item.icon}</span>`;
+        ? `<img src="${faviconUrl}" alt="" class="${sizeClass} rounded object-contain shrink-0" onerror="this.outerHTML='<span class=\\'${emojiSize}\\'>${displayEmoji}</span>'">`
+        : `<span class="${emojiSize}">${displayEmoji}</span>`;
 
       return `
         <a href="${item.url}" target="${item.url.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer"
@@ -241,51 +262,6 @@
           ${item.description ? `<p class="text-xs text-gray-400 mt-3 line-clamp-2">${item.description}</p>` : ''}
         </a>
       `;
-    }
-
-    // Render View
-    function render() {
-      const container = document.getElementById('appContainer');
-      const query = searchQuery.toLowerCase();
-
-      const filtered = allLinks.filter(item => {
-        const matchesTab = currentTab === 'all' || item.top10;
-        const matchesSearch = !query ||
-          item.name.toLowerCase().includes(query) ||
-          item.category.toLowerCase().includes(query) ||
-          item.description.toLowerCase().includes(query);
-        return matchesTab && matchesSearch;
-      });
-
-      document.getElementById('appCount').textContent = `${filtered.length} app${filtered.length === 1 ? '' : 's'}`;
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<p class="text-sm text-gray-500">No matching apps found.</p>`;
-        return;
-      }
-
-      if (currentTab === 'top10') {
-        container.innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            ${filtered.map(item => createCard(item, true)).join('')}
-          </div>
-        `;
-      } else {
-        const grouped = filtered.reduce((acc, item) => {
-          acc[item.category] = acc[item.category] || [];
-          acc[item.category].push(item);
-          return acc;
-        }, {});
-
-        container.innerHTML = Object.entries(grouped).map(([category, items]) => `
-          <section>
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">${category}</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              ${items.map(item => createCard(item, false)).join('')}
-            </div>
-          </section>
-        `).join('');
-      }
     }
 
     // Tabs
