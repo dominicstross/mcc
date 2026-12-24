@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,8 +23,9 @@
       }
     }
   </script>
-<link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
 </head>
+
 <body class="bg-gray-950 text-gray-100 min-h-screen font-sans antialiased">
   <div class="max-w-6xl mx-auto px-4 py-8">
 
@@ -34,12 +36,8 @@
         <p id="clock" class="text-sm text-gray-400 mt-1"></p>
       </div>
       <div class="relative w-full md:w-80">
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Search apps... (press /)"
-          class="w-full bg-surface border border-border rounded-lg px-4 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent"
-        />
+        <input id="searchInput" type="text" placeholder="Search apps... (press /)"
+          class="w-full bg-surface border border-border rounded-lg px-4 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent" />
       </div>
     </header>
 
@@ -49,7 +47,8 @@
         <button id="tabTop10" class="px-4 py-2.5 text-sm font-medium border-b-2 border-accent text-white transition">
           Top 10
         </button>
-        <button id="tabAll" class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-white transition">
+        <button id="tabAll"
+          class="px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-white transition">
           All Apps
         </button>
       </div>
@@ -71,39 +70,29 @@
 
           <!-- Scratchpad Action Buttons -->
           <div class="flex items-center gap-1.5 mb-2">
-            <button
-              id="togglePreview"
-              class="text-[11px] font-medium px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 transition"
-            >
+            <button id="togglePreview"
+              class="text-[11px] font-medium px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 transition">
               Preview
             </button>
-            <button
-              id="copyNotes"
+            <button id="copyNotes"
               class="text-[11px] font-medium px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 transition"
-              title="Copy raw Markdown"
-            >
+              title="Copy raw Markdown">
               Copy
             </button>
-            <button
-              id="clearNotes"
+            <button id="clearNotes"
               class="text-[11px] font-medium px-2.5 py-1 rounded bg-gray-800 hover:bg-red-900/60 hover:text-red-300 text-gray-400 transition ml-auto"
-              title="Clear scratchpad"
-            >
+              title="Clear scratchpad">
               Clear
             </button>
           </div>
 
-          <textarea
-            id="scratchpad"
-            rows="12"
+          <textarea id="scratchpad" rows="12"
             placeholder="Supports **bold**, *italic*, - lists, and [links](https://...)"
-            class="w-full bg-gray-950 border border-gray-800 rounded-lg p-3 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-accent resize-y font-mono"
-          ></textarea>
+            class="w-full bg-gray-950 border border-gray-800 rounded-lg p-3 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-accent resize-y font-mono"></textarea>
 
-          <div
-            id="scratchpadPreview"
-            class="hidden w-full min-h-[18rem] bg-gray-950 border border-gray-800 rounded-lg p-3 text-sm text-gray-200 space-y-2 overflow-y-auto [&_h1]:text-base [&_h1]:font-bold [&_h2]:text-sm [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-indigo-400 [&_a]:underline [&_code]:bg-gray-800 [&_code]:px-1 [&_code]:rounded [&_code]:text-xs"
-          ></div>
+          <div id="scratchpadPreview"
+            class="hidden w-full min-h-[18rem] bg-gray-950 border border-gray-800 rounded-lg p-3 text-sm text-gray-200 space-y-2 overflow-y-auto [&_h1]:text-base [&_h1]:font-bold [&_h2]:text-sm [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-indigo-400 [&_a]:underline [&_code]:bg-gray-800 [&_code]:px-1 [&_code]:rounded [&_code]:text-xs">
+          </div>
         </div>
       </aside>
     </div>
@@ -216,14 +205,32 @@
       });
     }
 
+    // Get Favicon URL via Google S2 API
+    function getFaviconUrl(url) {
+      try {
+        if (!url.startsWith('http://') && !url.startsWith('https://')) return null;
+        const domain = new URL(url).hostname;
+        return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+      } catch {
+        return null;
+      }
+    }
+
     // Render Card
     function createCard(item, large = false) {
+      const faviconUrl = getFaviconUrl(item.url);
+      const sizeClass = large ? 'w-7 h-7' : 'w-6 h-6';
+      const emojiSize = large ? 'text-2xl' : 'text-xl';
+      const iconHtml = faviconUrl
+        ? `<img src="${faviconUrl}" alt="" class="${sizeClass} rounded object-contain shrink-0" onerror="this.outerHTML='<span class=\\'${emojiSize}\\'>${item.icon}</span>'">`
+        : `<span class="${emojiSize}">${item.icon}</span>`;
+
       return `
         <a href="${item.url}" target="${item.url.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer"
            class="group flex flex-col justify-between bg-surface hover:bg-card border border-gray-800 hover:border-accent/60 rounded-xl ${large ? 'p-5' : 'p-4'} transition duration-150">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-3">
-              <span class="${large ? 'text-2xl' : 'text-xl'}">${item.icon}</span>
+              ${iconHtml}
               <div>
                 <h3 class="font-semibold text-white group-hover:text-indigo-300 transition">${item.name}</h3>
                 <span class="text-[11px] uppercase tracking-wider text-gray-500">${item.category}</span>
@@ -326,4 +333,5 @@
     loadCSV();
   </script>
 </body>
+
 </html>
