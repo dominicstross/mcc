@@ -1,31 +1,31 @@
-Name,URL,Category,Top10,Review,Tag,Icon,Shortcut,Description
+Name,URL,Category,Top10,Review,SEU,Icon,Shortcut,Description
 Gemini,mygemini://open,AI,TRUE,FALSE,,icons/gemini.png,A,Gemini AI assistant
 Gemini Notebook,mynotebook://open,AI,TRUE,FALSE,,icons/notebook.png,N,Research notebooks and sources
-Outlook,ms-outlook://,Comms,TRUE,TRUE,SEU,icons/outlook.png,E,Email and calendar
+Outlook,ms-outlook://,Comms,TRUE,TRUE,TRUE,icons/outlook.png,E,Email and calendar
 Google Messages,https://messages.google.com/web/u/1/conversations,Comms,TRUE,FALSE,,icons/messages.png,M,SMS and RCS web messaging
-Calendly,mypwa://open,Comms,FALSE,TRUE,SEU,icons/calendly.png,,
-Google Contacts,https://contacts.google.com/?lfhs=2,Comms,TRUE,FALSE,SEU,icons/contacts.png,,
-Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,Comms,FALSE,FALSE,SEU,icons/gmail.png,,
+Calendly,mypwa://open,Comms,FALSE,TRUE,TRUE,icons/calendly.png,,
+Google Contacts,https://contacts.google.com/?lfhs=2,Comms,TRUE,FALSE,TRUE,icons/contacts.png,,
+Gmail - SEU,https://mail.google.com/mail/u/0/#inbox,Comms,FALSE,FALSE,TRUE,icons/gmail.png,,
 Google Voice,https://voice.google.com/u/1/calls,Comms,FALSE,FALSE,,icons/voice.png,V,Calls and voicemails
-IK,https://dominicstross.github.io/kins2203-ik,Courses,FALSE,FALSE,SEU,icons/ik.png,,
-DFWT,https://dominicstross.github.io/kins4503-dfwt,Courses,FALSE,FALSE,SEU,icons/dfwt.png,,
-PX,https://dominicstross.github.io/kins4403-px,Courses,FALSE,FALSE,SEU,icons/px.png,,
-KP1,https://dominicstross.github.io/kins4013-kp1,Courses,FALSE,FALSE,SEU,icons/kp1.png,,
-GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,TRUE,SEU,,G,GTD Task Manager
-Obsidian,obsidian://open,Productivity,TRUE,FALSE,SEU,icons/obsidian.png,O,Open local Obsidian vault
-Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,Productivity,FALSE,TRUE,SEU,icons/calendar.png,,
-Zotero,myzotero://open,Knowledge,FALSE,FALSE,SEU,icons/zotero.png,Z,Citations and research library
+IK,https://dominicstross.github.io/kins2203-ik,Courses,FALSE,FALSE,TRUE,icons/ik.png,,
+DFWT,https://dominicstross.github.io/kins4503-dfwt,Courses,FALSE,FALSE,TRUE,icons/dfwt.png,,
+PX,https://dominicstross.github.io/kins4403-px,Courses,FALSE,FALSE,TRUE,icons/px.png,,
+KP1,https://dominicstross.github.io/kins4013-kp1,Courses,FALSE,FALSE,TRUE,icons/kp1.png,,
+GTD Tasks,https://dominicstross.github.io/gtd/,Productivity,TRUE,TRUE,TRUE,,G,GTD Task Manager
+Obsidian,obsidian://open,Productivity,TRUE,FALSE,TRUE,icons/obsidian.png,O,Open local Obsidian vault
+Google Calendar - SEU,https://calendar.google.com/calendar/u/0/r?pli=1,Productivity,FALSE,TRUE,TRUE,icons/calendar.png,,
+Zotero,myzotero://open,Knowledge,FALSE,FALSE,TRUE,icons/zotero.png,Z,Citations and research library
 Calibre,mycalibre://open,Knowledge,FALSE,FALSE,,icons/calibre.png,C,E-book library manager
 GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,FALSE,,💻,,Repositories and code
 VS Code,myvscode://,Dev,FALSE,FALSE,,icons/vscode.png,,
 Slide Studio,myslidestudio://open,Dev,FALSE,FALSE,,icons/slidestudio.png,,
-Google Drive,https://drive.google.com/drive/u/0/home?lfhs=2,Academic,FALSE,FALSE,SEU,icons/gdrive.png,,
-MyFire,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,FALSE,SEU,icons/myfire.png,F,Southeastern University portal
-MyApps,https://myapps.microsoft.com/,Academic,FALSE,FALSE,SEU,icons/myapps.png,,
-J1 Web,https://launcher.myapps.microsoft.com/api/signin/10a63d3f-fe6d-475b-8be8-7cade1922c74?tenantId=1b6e8279-9289-44a9-9d1e-8806ef197697,Academic,FALSE,FALSE,SEU,icons/j1web.png,,
-JICS,https://jics.seu.edu/ICS/Academics/Student_Home.jnz?portlet=AddDrop_Courses&screen=Advanced+Course+Search&screenType=next,Academic,FALSE,FALSE,SEU,🎓,J,SEU campus portal
-KIS,https://sites.google.com/seu.edu/kinesiology/home,Academic,FALSE,FALSE,SEU,icons/kis.png,,
-KIS-MyFire,https://myfire.seu.edu/d2l/home/62553,Academic,FALSE,FALSE,SEU,🎓,,
+Google Drive,https://drive.google.com/drive/u/0/home?lfhs=2,Academic,FALSE,FALSE,TRUE,icons/gdrive.png,,
+MyFire,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,FALSE,TRUE,icons/myfire.png,F,Southeastern University portal
+MyApps,https://myapps.microsoft.com/,Academic,FALSE,FALSE,TRUE,icons/myapps.png,,
+J1 Web,https://launcher.myapps.microsoft.com/api/signin/10a63d3f-fe6d-475b-8be8-7cade1922c74?tenantId=1b6e8279-9289-44a9-9d1e-8806ef197697,Academic,FALSE,FALSE,TRUE,icons/j1web.png,,
+JICS,https://jics.seu.edu/ICS/Academics/Student_Home.jnz?portlet=AddDrop_Courses&screen=Advanced+Course+Search&screenType=next,Academic,FALSE,FALSE,TRUE,🎓,J,SEU campus portal
+KIS,https://sites.google.com/seu.edu/kinesiology/home,Academic,FALSE,FALSE,TRUE,icons/kis.png,,
+KIS-MyFire,https://myfire.seu.edu/d2l/home/62553,Academic,FALSE,FALSE,TRUE,🎓,,
 Habit Tracker,https://dominicstross.github.io/habit_tracker,Personal,FALSE,TRUE,,icons/habittracker.png,,
 Lift Log,https://dominicstross.github.io/lift/,Personal,FALSE,TRUE,,icons/ironlog.png,,
 CDYA,https://dominicstross.github.io/cdya,Personal,FALSE,FALSE,,icons/cdya.png,,
