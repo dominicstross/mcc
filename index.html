@@ -271,7 +271,7 @@
         return;
       }
 
-      if (currentTab === 'top10' || currentTab === 'review' || currentTab === 'seu') {
+      if (currentTab === 'top10' || currentTab === 'review') {
         container.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             ${filtered.map(item => createCard(item, true)).join('')}
