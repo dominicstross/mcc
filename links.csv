@@ -5,7 +5,7 @@ Gemini Notebook,mynotebook://open,AI,TRUE,icons/notebook.png,N,Research notebook
 Obsidian,obsidian://open,Knowledge,TRUE,icons/obsidian.png,O,Open local Obsidian vault
 Outlook,ms-outlook://,Comms,TRUE,icons/outlook.png,E,Email and calendar
 myFIRE,https://myfire.seu.edu/d2l/home/64252,Academic,TRUE,icons/myfire.png,F,Southeastern University portal
-JICS,https://jics.seu.edu/ICS/Academics/Student_Home.jnz?portlet=AddDrop_Courses&screen=Advanced+Course+Search&screenType=next,Academic,TRUE,🎓,J,SEU campus portal
+JICS,https://jics.seu.edu/ICS/Academics/Student_Home.jnz?portlet=AddDrop_Courses&screen=Advanced+Course+Search&screenType=next,Academic,FALSE,🎓,J,SEU campus portal
 Zotero,myzotero://open,Knowledge,FALSE,icons/zotero.png,Z,Citations and research library
 GitHub,https://github.com/dominicstross?tab=repositories,Dev,FALSE,💻,,Repositories and code
 Calibre,mycalibre://open,Knowledge,FALSE,icons/calibre.png,C,E-book library manager

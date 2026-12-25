@@ -75,6 +75,10 @@
         class="px-4 py-1.5 text-sm font-medium rounded-lg transition text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-800">
         All Apps
       </button>
+      <button id="tabReview" type="button"
+        class="px-4 py-1.5 text-sm font-medium rounded-lg transition text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-800">
+        Review
+      </button>
     </div>
 
     <!-- App Cards Container -->
@@ -106,6 +110,7 @@
     // Tab Switching (with high-contrast active/inactive classes)
     const tabTop10 = document.getElementById('tabTop10');
     const tabAll = document.getElementById('tabAll');
+    const tabReview = document.getElementById('tabReview');
     const ACTIVE_TAB = 'px-4 py-1.5 text-sm font-medium rounded-lg transition bg-indigo-600 text-white shadow-sm';
     const INACTIVE_TAB = 'px-4 py-1.5 text-sm font-medium rounded-lg transition text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-800';
 
@@ -113,11 +118,13 @@
       currentTab = tab;
       tabTop10.className = tab === 'top10' ? ACTIVE_TAB : INACTIVE_TAB;
       tabAll.className = tab === 'all' ? ACTIVE_TAB : INACTIVE_TAB;
+      tabReview.className = tab === 'review' ? ACTIVE_TAB : INACTIVE_TAB;
       render();
     }
 
     tabTop10.addEventListener('click', () => setTab('top10'));
     tabAll.addEventListener('click', () => setTab('all'));
+    tabReview.addEventListener('click', () => setTab('review'));
 
     // Search
     document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -139,7 +146,10 @@
             top10: String(row.Top10 || row.top10 || '').trim().toUpperCase() === 'TRUE' || String(row.Top10 || row.top10 || '').trim() === '1',
             icon: (row.Icon || row['Icon/excel'] || row.icon || '🔗').trim(),
             shortcut: (row.Shortcut || row.shortcut || '').trim().toUpperCase(),
-            description: (row.Description || row.description || '').trim()
+            description: (row.Description || row.description || '').trim(),
+            review: String(row.Review || row.DailyReview || row.review || '').trim().toUpperCase() === 'TRUE'
+              || String(row.Review || row.DailyReview || row.review || '').trim() === '1'
+              || (row.Category || row.category || '').trim().toLowerCase() === 'daily review',
           }));
           render();
         },
@@ -230,7 +240,10 @@
       const query = searchQuery.toLowerCase();
 
       const filtered = allLinks.filter(item => {
-        const matchesTab = currentTab === 'all' || item.top10;
+        const matchesTab =
+          currentTab === 'all' ||
+          (currentTab === 'top10' && item.top10) ||
+          (currentTab === 'review' && item.review);
         const matchesSearch = !query ||
           item.name.toLowerCase().includes(query) ||
           item.category.toLowerCase().includes(query) ||
@@ -245,7 +258,7 @@
         return;
       }
 
-      if (currentTab === 'top10') {
+      if (currentTab === 'top10' || currentTab === 'review') {
         container.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             ${filtered.map(item => createCard(item, true)).join('')}
